@@ -7,13 +7,13 @@ window.INVITE_CONFIG = {
   dateDisplay: 'Saturday, 19th Dec. 2026',
   timeDisplay: '1:00 PM Prompt',
   venueName: 'New Clinette Building Complex',
-  landmark: 'Ablekuma, Olebu Junction (Olebu Bayere Junction), Accra',
+  landmark: 'Ablekuma, Olebu Bus Stop, Accra',
   buildingGallery: [
     {src:'building.webp', badge:'Front Complex', caption:'Main Commercial Facade & Clinette Cutz'},
     {src:'compound-shipping.webp', badge:'Logistics & Suites Wing', caption:'Clinette Shipping Yard & Executive AirBnB Wing'}
   ],
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Olebu+Bayere+Junction+Ablekuma+Accra+Ghana',
-  uberUrl: 'https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=Olebu%20Bayere%20Junction%2C%20Ablekuma%2C%20Accra%2C%20Ghana',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Olebu+Bus+Stop+Ablekuma+Accra+Ghana',
+  uberUrl: 'https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=Olebu%20Bus%20Stop%2C%20Ablekuma%2C%20Accra%2C%20Ghana',
   rsvpContacts: [
     {label:'Protocol Line 1',phoneDisplay:'0534158322',phoneRaw:'+233534158322',whatsappRaw:'233534158322'},
     {label:'Protocol Line 2',phoneDisplay:'0548015176',phoneRaw:'+233548015176',whatsappRaw:'233548015176'}
