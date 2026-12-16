@@ -299,6 +299,35 @@ window.INVITE_CONFIG = {
         .eq-bar:nth-child(2),.eq-bar:nth-child(4) {background:#FFD43B;}
         [hidden],.hidden {display:none!important;}
 
+        /* V2.4: isolated host register; no changes to invitation styling. */
+        .event-admin-dialog { width:min(94vw,900px); max-height:90vh; overflow:auto; background:white; color:#102c43; padding:20px; border:1px solid #d5e5ee; border-radius:18px; box-shadow:0 12px 40px #102c4333; font:14px/1.5 'Plus Jakarta Sans',sans-serif; }
+        .event-admin-dialog::backdrop { background:#102c4366; }
+        .event-admin-dialog [hidden] {display:none!important;}
+        .event-admin-heading,.event-admin-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+        .event-admin-heading h2 { font-size:22px; font-weight:800; margin:0 0 8px; }
+        .event-admin-eyebrow {color:#0076b9; font-size:11px; font-weight:800; letter-spacing:.12em;}
+        .event-admin-form {display:grid; gap:12px; margin:12px 0;}
+        .event-admin-form label {display:grid; gap:4px; font-weight:600;}
+        .event-admin-form input,.event-admin-form select,.event-admin-form textarea { width:100%; min-width:0; border:1px solid #becfd9; border-radius:8px; padding:10px; font:inherit; background:#fff; }
+        .event-admin-primary,.event-admin-secondary { min-height:40px; padding:8px 14px; border-radius:9px; font:inherit; font-weight:700; cursor:pointer; }
+        .event-admin-primary {background:#0076b9;color:white;border:1px solid #0076b9;}
+        .event-admin-secondary {background:#eaf8ff;color:#102c43;border:1px solid #d5e5ee;}
+        .event-admin-dialog button:disabled {opacity:.55;cursor:wait;}
+        .event-admin-totals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;}
+        .event-admin-totals div {padding:12px;background:#eaf8ff;border-radius:10px;text-align:center;}
+        .event-admin-totals strong {display:block;font-size:26px;color:#0076b9;}
+        .event-admin-totals span {font-size:12px;}
+        .event-admin-note {font-size:12px;color:#526675;margin:12px 0;}
+        .event-admin-dialog h3 {font-size:16px;font-weight:800;margin:18px 0 8px;}
+        .event-admin-table-wrap {overflow:auto;max-height:300px;border:1px solid #d5e5ee;border-radius:10px;}
+        .event-admin-table {border-collapse:collapse;width:100%;text-align:left;font-size:12px;}
+        .event-admin-table th,.event-admin-table td {padding:9px 10px;border-bottom:1px solid #e6eef2;vertical-align:top;overflow-wrap:anywhere;min-width:100px;}
+        .event-admin-table th {position:sticky;top:0;background:#eaf8ff;font-weight:800;}
+        .event-admin-manual {padding:12px;margin:12px 0;border:1px solid #d5e5ee;border-radius:10px;}
+        .event-admin-manual summary {cursor:pointer;font-weight:700;color:#0076b9;}
+        .event-admin-dialog :focus-visible {outline:2px solid #0076b9;outline-offset:2px;}
+        .event-admin-dialog p[role=status] {overflow-wrap:anywhere;}
+        @media(max-width:550px){.event-admin-totals{grid-template-columns:repeat(2,minmax(0,1fr));}.event-admin-dialog{padding:14px;}}
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between items-center py-6 px-4">
@@ -493,7 +522,7 @@ window.INVITE_CONFIG = {
                 <div class="text-center space-y-1">
                     <span class="text-[10px] uppercase tracking-widest font-extrabold text-clinette-teal">Confirm Attendance</span>
                     <h2 class="text-2xl font-black font-cinzel text-clinette-navy">RSVP & Inquiries</h2>
-                    <p class="text-xs text-slate-600 font-medium">Send your attendance response to the protocol desk via WhatsApp.</p>
+                    <p class="text-xs text-slate-600 font-medium">Register your attendance and send your confirmation to the protocol desk via WhatsApp.</p>
                 </div>
 
                 <div id="helplineCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -515,9 +544,12 @@ window.INVITE_CONFIG = {
 
                     <textarea id="guestMessage" rows="2" placeholder="Optional goodwill message to the host (sent privately)" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-clinette-navy"></textarea>
 
+                    <p class="text-[11px] text-slate-600">Your details will be shared privately with the host for event administration.</p>
                     <button type="submit" class="w-full py-3.5 bg-sky-100 hover:bg-slate-800 text-clinette-gold font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg">
-                        Send RSVP via WhatsApp
+                        Confirm Attendance
                     </button>
+                    <p id="rsvpFeedback" role="status" aria-live="polite" class="text-xs text-slate-700 hidden"></p>
+                    <a id="rsvpWhatsAppFallback" class="text-xs underline text-clinette-navy hidden" target="_blank" rel="noopener noreferrer">Send response via WhatsApp</a>
                 </form>
             </section>
 
@@ -601,11 +633,13 @@ window.INVITE_CONFIG = {
                         <input id="q4Answer" type="text" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-clinette-teal">
                     </div>
 
+                    <p class="text-[11px] text-slate-600">Your details and quiz answers will be shared privately with the host for the prize draw.</p>
                     <button type="submit" class="w-full py-3 bg-clinette-teal hover:bg-cyan-600 text-white font-extrabold text-xs uppercase tracking-widest rounded-xl transition shadow-md">
-                        <i class="fas fa-paper-plane mr-1.5"></i> Send Quiz Entry via WhatsApp
+                        <i class="fas fa-paper-plane mr-1.5"></i> Submit Quiz Entry
                     </button>
 
-                    <p id="quizFeedback" class="text-xs text-emerald-700 font-bold text-center hidden bg-emerald-50 p-3 rounded-xl border border-emerald-200"></p>
+                    <p id="quizFeedback" role="status" aria-live="polite" class="text-xs text-slate-700 font-bold text-center hidden p-3 rounded-xl border border-slate-200"></p>
+                    <a id="quizWhatsAppFallback" class="text-xs underline text-clinette-navy hidden" target="_blank" rel="noopener noreferrer">Send quiz entry via WhatsApp</a>
                 </form>
             </section>
 
@@ -661,7 +695,49 @@ window.INVITE_CONFIG = {
                 <span>WhatsApp Lordbless Consultancy (0549617222)</span>
             </a>
         </div>
+        <button id="hostAccessBtn" type="button" class="text-xs text-slate-600 underline py-2"><i class="fas fa-lock mr-1" aria-hidden="true"></i> Host Admin Access</button>
     </footer>
+
+    <dialog id="hostRegisterDialog" aria-labelledby="hostRegisterTitle" class="event-admin-dialog">
+        <div class="event-admin-heading">
+            <div><p class="event-admin-eyebrow">PRIVATE HOST ACCESS</p><h2 id="hostRegisterTitle">Clinette Guest Register</h2></div>
+            <button type="button" id="hostCloseBtn" class="event-admin-secondary" aria-label="Close host register">Close</button>
+        </div>
+        <p id="hostLoginFeedback" role="status" aria-live="polite"></p>
+        <form id="hostLoginForm" class="event-admin-form">
+            <label id="hostCodeLabel">4-character access code<input id="hostCode" type="password" maxlength="4" minlength="4" pattern="[A-Za-z0-9]{4}" autocomplete="off" autocapitalize="off" required></label>
+            <div id="hostBackupFields" hidden>
+                <label>Host email<input id="hostEmail" type="email" autocomplete="username" value="Lordblessconsultancy@gmail.com" disabled></label>
+                <label>Password<input id="hostPassword" type="password" autocomplete="current-password" disabled></label>
+            </div>
+            <button type="submit" class="event-admin-primary">Access Guest Register</button>
+            <button id="hostBackupToggle" type="button" class="event-admin-secondary">Administrator backup login</button>
+        </form>
+        <div id="hostDashboard" hidden>
+            <div class="event-admin-totals">
+                <div><strong id="hostTotal">0</strong><span>RSVP responses</span></div>
+                <div><strong id="hostAttending">0</strong><span>Attending</span></div>
+                <div><strong id="hostDeclined">0</strong><span>Unable to attend</span></div>
+                <div><strong id="hostQuizTotal">0</strong><span>Quiz entries</span></div>
+            </div>
+            <div class="event-admin-toolbar"><p id="hostSyncStatus" role="status" aria-live="polite"></p><button id="hostRefreshBtn" type="button" class="event-admin-secondary">Refresh</button><button id="hostLogoutBtn" type="button" class="event-admin-secondary">Sign out</button></div>
+            <p class="event-admin-note">One RSVP per phone number. Direct WhatsApp responses must be added by the host. Figures count responses, not verified arrivals or additional guests.</p>
+            <h3>RSVP register</h3>
+            <div class="event-admin-table-wrap"><table class="event-admin-table"><thead><tr><th>Name</th><th>Phone</th><th>Response</th><th>Goodwill message</th><th>Source</th><th>Updated (GMT)</th></tr></thead><tbody id="hostRsvpRows"></tbody></table></div>
+            <details class="event-admin-manual"><summary>Add / update a WhatsApp response</summary>
+                <form id="hostManualForm" class="event-admin-form">
+                    <label>Guest name<input id="hostManualName" required maxlength="120"></label>
+                    <label>Phone / WhatsApp number<input id="hostManualPhone" type="tel" required maxlength="40"></label>
+                    <label>Attendance<select id="hostManualAttendance" required><option>Attending</option><option>Unable to Attend</option></select></label>
+                    <label>Goodwill message (optional)<textarea id="hostManualMessage" rows="2" maxlength="1000"></textarea></label>
+                    <button type="submit" class="event-admin-primary">Save response</button>
+                    <p id="hostManualFeedback" role="status" aria-live="polite"></p>
+                </form>
+            </details>
+            <h3>Heritage quiz entries</h3>
+            <div class="event-admin-table-wrap"><table class="event-admin-table"><thead><tr><th>Name</th><th>Phone</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Updated (GMT)</th></tr></thead><tbody id="hostQuizRows"></tbody></table></div>
+        </div>
+    </dialog>
 
     <!-- Application Engine -->
     <script>
@@ -981,6 +1057,7 @@ function renderBuildingGallery() {
         }
         function handleQuizSubmit(e) {
             e.preventDefault();
+            if (window.ClinetteRegister) return window.ClinetteRegister.submitQuiz(e);
             const value = id => document.getElementById(id).value.trim();
             const answers = [document.querySelector('input[name="q1Choice"]:checked').value, document.querySelector('input[name="q2Choice"]:checked').value, value('q3Answer'), value('q4Answer')];
             if(!value('quizName') || !value('quizPhone') || answers.some(a=>!a)) return;
@@ -991,6 +1068,7 @@ function renderBuildingGallery() {
         }
         function handleRSVPSubmit(e) {
             e.preventDefault();
+            if (window.ClinetteRegister) return window.ClinetteRegister.submitRsvp(e);
             const value = id => document.getElementById(id).value.trim();
             if(!value('guestName') || !value('guestPhone')) return;
             const attending = document.querySelector('input[name="attending"]:checked').value;
@@ -999,5 +1077,8 @@ function renderBuildingGallery() {
 
         try { initTemplate(); } catch(error) { console.error("Invitation initialization failed",error); const note=document.createElement("p"); note.textContent="Some invitation details could not load. Please reload or contact protocol: 0534158322."; note.setAttribute("role","alert"); document.querySelector("main").prepend(note); }
     </script>
+    <script src="register-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="event-register.js"></script>
 </body>
 </html>
